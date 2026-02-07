@@ -34,63 +34,15 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun ToDoList(viewModel: ToDoViewModel) {
-    val toDoList = viewModel.toDoList
-    Column {
-        AddToDoInput(viewModel)
-        LazyColumn {
-            items(toDoList) { toDo ->
-                ToDoItem(toDo = toDo, onCheckChanged = { viewModel.toggleToDoCompletion(toDo) }, onDelete = { viewModel.removeToDo(toDo) })
-            }
-        }
-    }
+
 }
 
 @Composable
 fun ToDoItem(toDo: ToDo, onCheckChanged: (ToDo) -> Unit, onDelete: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(8.dp)
-            .clickable { onCheckChanged(toDo) },
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Checkbox(
-            checked = toDo.isDone,
-            onCheckedChange = { onCheckChanged(toDo) }
-        )
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text = toDo.task,
-            style = MaterialTheme.typography.bodyMedium,
-            color = if (toDo.isDone) Color.Gray else Color.Black
-        )
-        IconButton(onClick = { onDelete() }) {
-            Icon(Icons.Filled.Delete, contentDescription = "Delete Task")
-        }
-    }
+
 }
 
 @Composable
 fun AddToDoInput(viewModel: ToDoViewModel) {
-    var task by remember { mutableStateOf("") }
 
-    Row(
-        modifier = Modifier.padding(20.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        TextField(
-            value = task,
-            onValueChange = { task = it },
-            label = { "Add a task" },
-            modifier = Modifier.weight(1f)
-        )
-        IconButton(onClick = {
-            if (task.isNotEmpty()) {
-                viewModel.addToDo(task)
-                task = "" // Reset input field
-            }
-        }) {
-            Icon(Icons.Filled.Add, contentDescription = "Add Task")
-        }
-    }
 }

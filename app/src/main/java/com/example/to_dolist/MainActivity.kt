@@ -21,7 +21,6 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ToDoListTheme {
-                ToDoList(viewModel = ToDoViewModel())
             }
         }
     }
